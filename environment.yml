@@ -1,0 +1,12 @@
+name: webgis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pandas
+  - requests
+  - folium
+  - pyogrio
+  - jupyterlab
+  - geopandas
+  - matplotlib

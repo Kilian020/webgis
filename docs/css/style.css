@@ -1,2 +1,24 @@
-html, body { height: 100%; margin: 0; }
-#map { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;     /* centreert het blok horizontaal */
+  padding: 24px 16px;
+}
+
+h1 { margin: 0 0 4px; }
+
+.ondertitel {
+  margin: 0 0 16px;
+  color: #666;
+}
+
+#map {
+  height: 550px;      /* Leaflet heeft altijd een vaste hoogte nodig */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}

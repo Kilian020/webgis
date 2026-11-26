@@ -10,3 +10,6 @@ dependencies:
   - jupyterlab
   - geopandas
   - matplotlib
+  - rasterio
+  - scipy
+  - scikit-image

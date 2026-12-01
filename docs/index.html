@@ -3,17 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Panden rond de Nieuwmarkt</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <title>TopoLogica · Panden rond de Nieuwmarkt</title>
+  <meta name="description" content="TopoLogica: topo-logisch geodata. Voorbeeldkaart met panden rond de Nieuwmarkt in Amsterdam, ingedeeld naar bouwperiode.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230E1210'/%3E%3Cpath d='M22 32h56M50 32v44' stroke='%239BE04A' stroke-width='12' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/topologica.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+  <header class="site-kop">
+    <a class="tl-logo" href="./">Topo<b>Logica</b></a>
+    <span class="tagline">topo-logisch geodata</span>
+  </header>
+
   <main>
+    <p class="tl-label tl-label--accent">Voorbeeldkaart</p>
     <h1>Panden rond de Nieuwmarkt, Amsterdam</h1>
     <p class="ondertitel">Gebouwen ingedeeld naar bouwperiode (bron: BAG, PDOK)</p>
-    <div id="map"></div>
+    <div class="kaartblok">
+      <div id="map" role="region" aria-label="Kaart van panden rond de Nieuwmarkt, ingedeeld naar bouwperiode"></div>
+    </div>
   </main>
+
+  <footer class="site-voet">
+    <p>Data: BAG (Kadaster) via PDOK. Analyse in Python, kaart met Leaflet.</p>
+    <p>TopoLogica · geodata specialist en trainer · <a href="mailto:info@topologica.nl">info@topologica.nl</a></p>
+  </footer>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/map.js"></script>
 </body>

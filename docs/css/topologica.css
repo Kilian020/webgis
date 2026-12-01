@@ -1,0 +1,111 @@
+/* TopoLogica stijl, richting A (Veldwerk Limoen).
+   De waarden komen uit topologica-stijl/style.json (bron). Pas je een kleur aan,
+   doe dat daar eerst en neem hem hier over.
+   Lettertypen staan lokaal in docs/fonts (variabele woff2, licentie: SIL OFL 1.1). */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tl-achtergrond: #0E1210;
+  --tl-vlak: #171D1A;
+  --tl-rand: #2A332E;
+  --tl-tekst: #EAF1EC;
+  --tl-tekst-zacht: #C9D6CD;
+  --tl-tekst-gedempt: #9AA8A0;
+  --tl-gebouw-weg: #4A4F4C;
+  --tl-teal: #2BA39B;
+  --tl-signaal: #E8446D;
+
+  --tl-bomen: #9BE04A;
+  --tl-struiken: #4FA85A;
+  --tl-gras: #2F7245;
+
+  --tl-kaart-ondergrond: #2B2F2D;
+  --tl-kaart-weg: #4A4F4C;
+  --tl-kaart-weg-klein: #3A3F3C;
+  --tl-kaart-water: #14171F;
+
+  --tl-font-tekst: 'Space Grotesk', system-ui, sans-serif;
+  --tl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --tl-radius: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--tl-achtergrond);
+  color: var(--tl-tekst);
+  font-family: var(--tl-font-tekst);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+h3 { font-size: 1.5rem; }
+
+p { color: var(--tl-tekst-zacht); max-width: 60ch; }
+
+a { color: var(--tl-teal); }
+a:hover { color: var(--tl-bomen); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--tl-bomen); outline-offset: 2px; }
+
+/* Logo: "Topo" gewoon, "Logica" vet in limoen */
+.tl-logo { font-weight: 400; letter-spacing: -0.02em; color: var(--tl-tekst); text-decoration: none; }
+.tl-logo b { font-weight: 700; color: var(--tl-bomen); }
+
+.tl-label {
+  font-family: var(--tl-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tl-tekst-gedempt);
+}
+.tl-label--accent { color: var(--tl-bomen); }
+
+.tl-cijfer { font-family: var(--tl-font-mono); color: var(--tl-bomen); }
+
+.tl-kaart {
+  background: var(--tl-vlak);
+  border: 1px solid var(--tl-rand);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.tl-knop {
+  display: inline-block;
+  background: var(--tl-bomen);
+  color: var(--tl-achtergrond);  /* zwarte tekst op limoen */
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: var(--tl-radius);
+  border: 0;
+  min-height: 44px;
+}
+.tl-knop:hover { color: var(--tl-achtergrond); filter: brightness(1.08); }
+
+/* Legenda voor vegetatie (bomen, struiken, gras) */
+.tl-legenda { display: grid; gap: 6px; font-family: var(--tl-font-mono); font-size: 0.75rem; color: var(--tl-tekst-zacht); }
+.tl-legenda > div { display: flex; gap: 8px; align-items: center; }
+.tl-legenda i { width: 14px; height: 14px; display: inline-block; }
+.tl-legenda .bomen    { background: var(--tl-bomen); }
+.tl-legenda .struiken { background: var(--tl-struiken); }
+.tl-legenda .gras     { background: var(--tl-gras); }
+.tl-legenda .signaal  { background: var(--tl-signaal); }

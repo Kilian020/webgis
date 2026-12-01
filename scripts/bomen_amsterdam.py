@@ -43,7 +43,7 @@ ZOEKAFSTAND = 100                 # cellen (= 50 m): maximale afstand waarover D
 RAND = ZOEKAFSTAND * OUT_RES      # m, rand uit de buurtegels (gelijk aan de zoekafstand)
 
 TEST_TEGELS = None                # [(120000, 487000), (118000, 485000)]    # None = alle tegels van Amsterdam
-MAX_TEGELS = 10                 # bijv. 10 om eerst de looptijd te meten (alleen als TEST_TEGELS None is)
+MAX_TEGELS = None                 # bijv. 10 om eerst de looptijd te meten (alleen als TEST_TEGELS None is)
 
 WFS_GEMEENTE = "https://service.pdok.nl/kadaster/bestuurlijkegebieden/wfs/v1_0"
 # Kaartbladindex AHN5 (Ellipsis Drive). Het laag-ID kan veranderen als de index wordt vervangen.

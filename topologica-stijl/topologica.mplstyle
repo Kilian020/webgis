@@ -1,0 +1,46 @@
+# TopoLogica matplotlib-stijl, richting A (Veldwerk Limoen)
+# Gebruik: plt.style.use("topologica.mplstyle")
+# Kleuren in matplotlibrc staan zonder '#'.
+
+figure.facecolor: 0E1210
+figure.edgecolor: 0E1210
+savefig.facecolor: 0E1210
+savefig.edgecolor: 0E1210
+figure.dpi: 120
+savefig.dpi: 300
+
+axes.facecolor: 171D1A
+axes.edgecolor: 2A332E
+axes.labelcolor: C9D6CD
+axes.titlecolor: EAF1EC
+axes.titleweight: bold
+axes.titlesize: 16
+axes.labelsize: 11
+axes.grid: True
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['9BE04A', '2BA39B', '4FA85A', 'E8446D', 'C9D6CD', '2F7245'])
+
+grid.color: 2A332E
+grid.linewidth: 0.8
+
+xtick.color: 9AA8A0
+ytick.color: 9AA8A0
+xtick.labelsize: 10
+ytick.labelsize: 10
+
+text.color: EAF1EC
+
+legend.facecolor: 171D1A
+legend.edgecolor: 2A332E
+legend.labelcolor: C9D6CD
+legend.frameon: True
+
+lines.linewidth: 2
+patch.edgecolor: 0E1210
+
+# Eerste lettertype dat beschikbaar is wordt gebruikt.
+font.family: sans-serif
+font.sans-serif: Space Grotesk, DejaVu Sans
+font.monospace: JetBrains Mono, DejaVu Sans Mono

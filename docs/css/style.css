@@ -1,24 +1,129 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #222;
+/* Opmaak van de website. Kleuren en lettertypen komen uit topologica.css. */
+
+.site-kop {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+}
+.site-kop .tl-logo { font-size: 1.75rem; line-height: 1; }
+.site-kop .tagline {
+  font-family: var(--tl-font-mono);
+  font-size: 0.8rem;
+  color: var(--tl-tekst-gedempt);
 }
 
 main {
-  max-width: 900px;
-  margin: 0 auto;     /* centreert het blok horizontaal */
-  padding: 24px 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
 }
 
-h1 { margin: 0 0 4px; }
+main h1 { margin: 8px 0; }
 
 .ondertitel {
-  margin: 0 0 16px;
-  color: #666;
+  margin: 0 0 24px;
+  color: var(--tl-tekst-gedempt);
+}
+
+.kaartblok {
+  background: var(--tl-vlak);
+  border: 1px solid var(--tl-rand);
+  border-radius: 6px;
+  padding: 8px;
 }
 
 #map {
-  height: 550px;      /* Leaflet heeft altijd een vaste hoogte nodig */
-  border: 1px solid #ccc;
+  height: clamp(420px, 68vh, 680px);   /* Leaflet heeft altijd een vaste hoogte nodig */
+  border-radius: 4px;
+  background: var(--tl-kaart-ondergrond);
+}
+
+.site-voet {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+  font-size: 0.875rem;
+  color: var(--tl-tekst-gedempt);
+}
+.site-voet p { max-width: none; margin: 4px 0; color: inherit; }
+
+/* ---------- Leaflet in de TopoLogica-stijl ---------- */
+.leaflet-container { font-family: var(--tl-font-tekst); background: var(--tl-kaart-ondergrond); }
+
+/* Donkere basemap zonder sleutel: OSM-tegels omkeren en dempen */
+.tl-osm-donker .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.85) saturate(0.25);
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: var(--tl-vlak);
+  color: var(--tl-tekst);
+  border-bottom-color: var(--tl-rand);
+}
+.leaflet-bar a:hover { color: var(--tl-bomen); }
+.leaflet-bar { border: 1px solid var(--tl-rand); box-shadow: none; }
+
+.leaflet-control-attribution {
+  background: rgba(14, 18, 16, 0.85) !important;
+  color: var(--tl-tekst-gedempt) !important;
+}
+.leaflet-control-attribution a { color: var(--tl-teal) !important; }
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--tl-vlak);
+  color: var(--tl-tekst);
+  border: 1px solid var(--tl-rand);
+  box-shadow: none;
+}
+.leaflet-popup-content { margin: 12px 14px; line-height: 1.5; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--tl-tekst-gedempt); }
+
+.popup-groot {
+  font-family: var(--tl-font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tl-tekst);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.popup-regel { color: var(--tl-tekst-zacht); font-size: 0.875rem; }
+.popup-regel .tl-cijfer { color: var(--tl-tekst); }
+
+/* Legenda in de kaart */
+.legenda {
+  background: rgba(23, 29, 26, 0.92);
+  border: 1px solid var(--tl-rand);
   border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--tl-tekst-zacht);
+  font-family: var(--tl-font-mono);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.legenda h2 {
+  margin: 0 0 6px;
+  font-family: var(--tl-font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tl-tekst-gedempt);
+}
+.legenda .rij { display: flex; align-items: center; gap: 8px; }
+.legenda i {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  border: 1px solid var(--tl-achtergrond);
+}
+.legenda .aantal { margin-left: auto; padding-left: 14px; color: var(--tl-tekst-gedempt); }
+
+@media (max-width: 520px) {
+  .legenda { font-size: 0.6875rem; padding: 8px 10px; }
 }

@@ -1,0 +1,40 @@
+{
+  "naam": "TopoLogica",
+  "richting": "A · Veldwerk Limoen",
+  "tagline": "topo-logisch geodata",
+  "schrijfwijze": "TopoLogica",
+  "kleuren": {
+    "achtergrond": "#0E1210",
+    "vlak": "#171D1A",
+    "rand": "#2A332E",
+    "tekst": "#EAF1EC",
+    "tekst_zacht": "#C9D6CD",
+    "tekst_gedempt": "#9AA8A0",
+    "gebouw_weg": "#4A4F4C",
+    "teal": "#2BA39B",
+    "signaal": "#E8446D"
+  },
+  "groen": {
+    "bomen": "#9BE04A",
+    "struiken": "#4FA85A",
+    "gras": "#2F7245"
+  },
+  "kaart": {
+    "ondergrond": "#2B2F2D",
+    "weg": "#4A4F4C",
+    "weg_klein": "#3A3F3C",
+    "water": "#14171F"
+  },
+  "lettertypen": {
+    "tekst_en_koppen": "Space Grotesk",
+    "cijfers_en_labels": "JetBrains Mono",
+    "gewichten_tekst": [400, 500, 700],
+    "bron": "Google Fonts (open licentie)"
+  },
+  "regels": [
+    "Limoen (bomen) alleen met zwarte tekst (#0E1210) erop, nooit met witte.",
+    "Groen in drie lagen: bomen hoog, struiken laag, gras maaiveld. Houd die volgorde in elke kaart en legenda.",
+    "Signaalkleur alleen voor uitzonderingen (bijvoorbeeld objecten die geen boom zijn).",
+    "Teal voor links, secundaire elementen en databenadrukking."
+  ]
+}

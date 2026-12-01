@@ -1,0 +1,19 @@
+GIMP Palette
+Name: TopoLogica
+Columns: 3
+#
+ 14  18  16	Achtergrond
+ 23  29  26	Vlak
+ 42  51  46	Rand
+234 241 236	Tekst
+201 214 205	Tekst zacht
+154 168 160	Tekst gedempt
+ 74  79  76	Gebouw en weg
+ 43 163 155	Teal
+232  68 109	Signaal
+155 224  74	Bomen
+ 79 168  90	Struiken
+ 47 114  69	Gras
+ 43  47  45	Kaart ondergrond
+ 58  63  60	Kaart weg klein
+ 20  23  31	Kaart water

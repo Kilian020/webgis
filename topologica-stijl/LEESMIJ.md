@@ -7,6 +7,7 @@
 - `topologica.css`: CSS-variabelen en basisstijl voor je website.
 - `topologica.mplstyle`: matplotlib-stijl voor je Python-figuren.
 - `topologica.gpl`: kleurenpalet voor QGIS.
+- `logo/`: logo, beeldmerk en iconen (zie Logo hieronder).
 
 ## Website
 Zet in de `<head>` van elke pagina:
@@ -32,3 +33,13 @@ Het lettertype Space Grotesk moet op je computer geïnstalleerd zijn (Google Fon
 - Limoen alleen met zwarte tekst erop.
 - Groen altijd in drie lagen: bomen (hoog), struiken (laag), gras (maaiveld).
 - Signaalroze alleen voor uitzonderingen.
+
+## Logo
+In de map `logo/`:
+- `TopoLogica-logo-donker.svg` / `-licht.svg`: beeldmerk + woordmerk. Donker voor de website en LinkedIn, licht voor het portfolio en documenten.
+- `TopoLogica-beeldmerk-donker.svg` / `-licht.svg`: alleen de bol.
+- `TopoLogica-icoon.svg`, `favicon-32.png`, `apple-touch-icon-180.png`: website-iconen.
+- `TopoLogica-profielfoto-800.png`: LinkedIn-profielfoto.
+- `*-1600.png`: logo's als afbeelding, voor Word of PowerPoint.
+
+Het woordmerk is omgezet naar vormen, dus het lettertype hoeft niet geïnstalleerd te zijn. Gebruik het logo niet kleiner dan 24 px hoog; daaronder alleen het icoon.

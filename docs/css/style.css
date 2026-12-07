@@ -127,3 +127,7 @@ main h1 { margin: 8px 0; }
 @media (max-width: 520px) {
   .legenda { font-size: 0.6875rem; padding: 8px 10px; }
 }
+
+/* Logo in de kop (beeldmerk + woordmerk als SVG) */
+.site-kop { align-items: center; }
+.site-kop .tl-logo img { display: block; height: 44px; width: auto; }

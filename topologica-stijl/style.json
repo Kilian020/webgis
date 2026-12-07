@@ -28,7 +28,11 @@
   "lettertypen": {
     "tekst_en_koppen": "Space Grotesk",
     "cijfers_en_labels": "JetBrains Mono",
-    "gewichten_tekst": [400, 500, 700],
+    "gewichten_tekst": [
+      400,
+      500,
+      700
+    ],
     "bron": "Google Fonts (open licentie)"
   },
   "regels": [
@@ -36,5 +40,43 @@
     "Groen in drie lagen: bomen hoog, struiken laag, gras maaiveld. Houd die volgorde in elke kaart en legenda.",
     "Signaalkleur alleen voor uitzonderingen (bijvoorbeeld objecten die geen boom zijn).",
     "Teal voor links, secundaire elementen en databenadrukking."
-  ]
+  ],
+  "logo": {
+    "concept": "Wireframe-bol (gradennet) met T en L als één ligatuur: bovenbalk op 30°N, stam op de centrale meridiaan, voet op 30°Z; nodes op de vijf knooppunten.",
+    "map": "logo/",
+    "donker": {
+      "bestanden": [
+        "TopoLogica-logo-donker.svg",
+        "TopoLogica-beeldmerk-donker.svg"
+      ],
+      "gradennet": "#EAF1EC (45% dekking)",
+      "omtrek": "#EAF1EC",
+      "TL": "#9BE04A",
+      "nodes": "vulling #0E1210, rand #9BE04A"
+    },
+    "licht": {
+      "bestanden": [
+        "TopoLogica-logo-licht.svg",
+        "TopoLogica-beeldmerk-licht.svg"
+      ],
+      "gradennet": "#2F7245 (50% dekking)",
+      "omtrek": "#0E1210",
+      "TL": "#2F7245",
+      "nodes": "vulling #9BE04A, rand #0E1210"
+    },
+    "icoon": [
+      "TopoLogica-icoon.svg",
+      "favicon-32.png",
+      "apple-touch-icon-180.png",
+      "TopoLogica-profielfoto-800.png"
+    ],
+    "maten": {
+      "viewbox_beeldmerk": "200 x 200",
+      "lijn_TL": 9,
+      "node_straal": 6,
+      "node_rand_donker": 2.75,
+      "node_rand_licht": 2.5
+    },
+    "woordmerk": "TopoLogica in Space Grotesk 600, omgezet naar vormen; T en L in accentkleur"
+  }
 }

@@ -65,7 +65,7 @@
 
 @media (max-width: 900px) {
   .over-kop { flex-direction: row; align-items: center; }
-  .portret { width: 140px; height: 140px; }
+  .portret { width: 140px !important; height: 140px !important; }
   .held, .over, .contact, .training { grid-template-columns: 1fr; }
   .dienst-raster { grid-template-columns: 1fr; }
   .vijf-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -74,3 +74,16 @@
   .twee { grid-template-columns: 1fr; }
   .vijf-b { grid-template-columns: 1fr; }
 }
+
+/* Held: kaart met bijschrift, bol op de achtergrond */
+.held-kaart { display: flex; flex-direction: column; gap: 12px; }
+.uitgelicht { display: grid; gap: 4px; padding: 16px 18px; background: var(--tl-vlak); border: 1px solid var(--tl-rand); border-radius: 6px; text-decoration: none; color: var(--tl-tekst-zacht); }
+.uitgelicht b { font-size: 1.2rem; color: var(--tl-tekst); }
+.uitgelicht-pijl { color: var(--tl-bomen); font-weight: 600; margin-top: 4px; }
+.uitgelicht:hover { border-color: var(--tl-bomen); color: var(--tl-tekst-zacht); }
+.globe-held { width: 760px; left: -330px; top: -260px; }
+.contact { position: relative; overflow: hidden; }
+.globe-contact { width: 460px; right: -140px; top: -170px; opacity: 0.06; }
+@media (max-width: 900px) {
+  .globe-held { width: 520px; left: -260px; top: -200px; }
+}

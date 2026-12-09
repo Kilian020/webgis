@@ -12,9 +12,9 @@
   <meta property="og:title" content="Waar staan de bomen van Amsterdam? · deel 1">
   <meta property="og:description" content="In zes stappen van open laserdata en infraroodfoto's naar een groenkaart van heel Amsterdam.">
   <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
-  <link rel="stylesheet" href="css/topologica.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/project.css">
+  <link rel="stylesheet" href="css/topologica.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/project.css?v=3">
   <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -23,7 +23,7 @@
     <nav class="site-nav" aria-label="Hoofdmenu">
       <a href="boomdetectie.html" aria-current="page">Project</a>
       <a href="./#diensten">Diensten</a>
-      <a href="./#over">Over mij</a>
+      <a href="./#over">Over</a>
       <a href="./#contact">Contact</a>
       <a class="nav-knop" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf">Portfolio (PDF)</a>
     </nav>
@@ -31,9 +31,10 @@
 
   <main class="project">
     <section class="intro">
+      <svg class="globe globe-intro" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
       <p class="tl-label tl-label--accent">Project · Boomdetectie Amsterdam · deel 1</p>
       <h1>Waar staan de bomen van Amsterdam?</h1>
-      <p class="lede">Met open data bouw ik een groenkaart van de hele stad: per halve meter boom, laag groen, gras of niet-groen. Hieronder de stappen van ruwe laserdata naar klassenkaart, getoond op een stuk stad rond het Surinameplein, de Schinkelbuurt en het Vondelpark.</p>
+      <p class="lede">Met open data ontstaat een groenkaart van de hele stad: per halve meter boom, laag groen, gras of niet-groen. Hieronder de stappen van ruwe laserdata naar klassenkaart, getoond op een stuk stad rond het Surinameplein, de Schinkelbuurt en het Vondelpark.</p>
       <ul class="feiten">
         <li><span class="tl-label">Gebied</span><span>heel Amsterdam · 313 tegels van 1 km²</span></li>
         <li><span class="tl-label">Resolutie</span><span>0,5 × 0,5 m</span></li>
@@ -84,7 +85,7 @@
           <div class="stap-tekst">
             <p class="tl-label tl-label--accent">Stap 2 · nDSM v2</p>
             <h3>De gaten dichten</h3>
-            <p>De ontbrekende grond vul ik in vanuit het maaiveld eromheen (interpolatie, tot 50 m ver) en de hoogte reken ik opnieuw uit. De kronen boven water en langs gebouwen zijn terug. Nieuwe vraag: een dak van 12 m en een boom van 12 m zijn even hoog. Wat is boom?</p>
+            <p>De ontbrekende grond wordt ingevuld vanuit het maaiveld eromheen (interpolatie, tot 50 m ver), en de hoogte wordt opnieuw berekend. De kronen boven water en langs gebouwen zijn terug. Nieuwe vraag: een dak van 12 m en een boom van 12 m zijn even hoog. Wat is boom?</p>
             <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>De kronen boven het water zijn terug. De ingevulde grond is wel een schatting.</p>
             <div class="legenda-balk"><span>0 m</span><i style="background:linear-gradient(90deg,#440154,#31688E,#35B779,#FDE725)"></i><span>hoog</span></div>
           </div>
@@ -106,7 +107,7 @@
           <div class="stap-tekst">
             <p class="tl-label tl-label--accent">Stap 4 · NDVI</p>
             <h3>Groen in één getal</h3>
-            <p><span class="tl-cijfer">NDVI = (infrarood − rood) / (infrarood + rood)</span>. De waarde loopt van −1 tot +1: hoe hoger, hoe groener. Ik bereken hem op 25 cm en middel naar 0,5 m, zodat hij op de hoogtekaart past. Boven 0,0 telt een cel als groen: die grens volgde uit 360 punten die met de hand op de luchtfoto zijn gecontroleerd.</p>
+            <p><span class="tl-cijfer">NDVI = (infrarood − rood) / (infrarood + rood)</span>. De waarde loopt van −1 tot +1: hoe hoger, hoe groener. De NDVI is berekend op 25 cm en gemiddeld naar 0,5 m, zodat hij op de hoogtekaart past. Boven 0,0 telt een cel als groen: die grens volgde uit 360 punten die met de hand op de luchtfoto zijn gecontroleerd.</p>
             <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>Op de drempel van 0,0 gaat grijs over in groen. Hier beslist de kaart wat groen is.</p>
             <div class="legenda-balk"><span>−0,4</span><i style="background:linear-gradient(90deg,#171D1A 0%,#2A332E 25%,#4A4F4C 39.9%,#2F7245 40%,#4FA85A 66%,#9BE04A 100%)"></i><span>0,6</span></div>
             <p class="legenda-noot">De sprong van grijs naar groen ligt op 0,0.</p>
@@ -130,7 +131,7 @@
             <p class="tl-label tl-label--accent">Stap 6 · klassenkaart v2</p>
             <h3>Rechtzetten</h3>
             <ol class="drie">
-              <li><b>Verschuiving corrigeren.</b> Die groeit met de hoogte (±0,17 m per meter boom). Per blok van 500 m schuif ik de groenkaart terug.</li>
+              <li><b>Verschuiving corrigeren.</b> Die groeit met de hoogte (±0,17 m per meter boom). Per blok van 500 m wordt de groenkaart teruggeschoven.</li>
               <li><b>Schaduwring weghalen.</b> De strook achter de kroon die de camera niet kon zien.</li>
               <li><b>Opnieuw invullen.</b> Die cellen krijgen de klasse van de meerderheid binnen 3 m.</li>
             </ol>
@@ -149,6 +150,7 @@
     </section>
 
     <section class="vervolg" aria-labelledby="vervolg-kop">
+      <svg class="globe globe-vervolg" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
       <p class="tl-label tl-label--accent">Wordt vervolgd</p>
       <h2 id="vervolg-kop">Wat komt</h2>
       <ol class="route">

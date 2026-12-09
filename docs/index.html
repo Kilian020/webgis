@@ -12,10 +12,10 @@
   <meta property="og:title" content="TopoLogica · geodata-specialist en GIS-trainer">
   <meta property="og:description" content="Ruimtelijke vragen helder beantwoord, en de kennis om het zelf te doen.">
   <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
-  <link rel="stylesheet" href="css/topologica.css?v=2">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/project.css?v=2">
-  <link rel="stylesheet" href="css/home.css?v=2">
+  <link rel="stylesheet" href="css/topologica.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/project.css?v=3">
+  <link rel="stylesheet" href="css/home.css?v=3">
   <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -24,7 +24,7 @@
     <nav class="site-nav" aria-label="Hoofdmenu">
       <a href="boomdetectie.html">Project</a>
       <a href="./#diensten">Diensten</a>
-      <a href="./#over">Over mij</a>
+      <a href="./#over">Over</a>
       <a href="./#contact">Contact</a>
       <a class="nav-knop" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf">Portfolio (PDF)</a>
     </nav>
@@ -32,24 +32,33 @@
 
   <main class="home">
     <section class="held" aria-labelledby="held-kop">
+      <svg class="globe globe-held" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
       <div class="held-tekst">
-        <p class="tl-label tl-label--accent">Nu in uitvoering · deel 1</p>
-        <h1 id="held-kop">Waar staan de bomen van Amsterdam?</h1>
-        <p class="lede">Met open laserdata en infraroodluchtfoto's bouw ik een groenkaart van de hele stad: per halve meter boom, laag groen, gras of niet-groen. Schuif over de kaart van hoogte naar klassen.</p>
+        <p class="tl-label tl-label--accent">Geodata-analyse · cartografie · webGIS · GIS-training</p>
+        <h1 id="held-kop">Ruimtelijke vragen, helder in kaart</h1>
+        <p class="lede">TopoLogica zoekt ruimtelijke vragen uit met geodata, en leert teams zelf werken met GIS en ruimtelijke data.</p>
         <div class="knoppen">
-          <a class="tl-knop" href="boomdetectie.html">Bekijk het project</a>
-          <a class="knop-rand" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf">Portfolio (PDF)</a>
+          <a class="tl-knop" href="#diensten">Wat TopoLogica doet</a>
+          <a class="knop-rand" href="boomdetectie.html">Bekijk het project</a>
         </div>
       </div>
-      <figure class="vergelijk" style="--pos:50%">
-        <img src="img/boomdetectie/04_ndsm_v2.webp" width="1600" height="1467" alt="Hoogtekaart van het Surinameplein en de rand van het Vondelpark">
-        <img class="vergelijk-boven" src="img/boomdetectie/08_klassen_v2.webp" width="1600" height="1467" alt="Klassenkaart met bomen, laag groen en gras van hetzelfde gebied">
-        <span class="vergelijk-lijn" aria-hidden="true"></span>
-        <span class="vergelijk-label links tl-label">Hoogte</span>
-        <span class="vergelijk-label rechts tl-label">Klassen</span>
-        <label class="visueel-verborgen" for="vergelijk-schuif">Schuif tussen hoogtekaart en klassenkaart</label>
-        <input id="vergelijk-schuif" class="vergelijk-schuif" type="range" min="0" max="100" value="50">
-      </figure>
+      <div class="held-kaart">
+        <figure class="vergelijk" style="--pos:50%">
+          <img src="img/boomdetectie/04_ndsm_v2.webp" width="1600" height="1467" alt="Hoogtekaart van het Surinameplein en de rand van het Vondelpark">
+          <img class="vergelijk-boven" src="img/boomdetectie/08_klassen_v2.webp" width="1600" height="1467" alt="Klassenkaart met bomen, laag groen en gras van hetzelfde gebied">
+          <span class="vergelijk-lijn" aria-hidden="true"></span>
+          <span class="vergelijk-label links tl-label">Hoogte</span>
+          <span class="vergelijk-label rechts tl-label">Klassen</span>
+          <label class="visueel-verborgen" for="vergelijk-schuif">Schuif tussen hoogtekaart en klassenkaart</label>
+          <input id="vergelijk-schuif" class="vergelijk-schuif" type="range" min="0" max="100" value="50">
+        </figure>
+        <a class="uitgelicht" href="boomdetectie.html">
+          <span class="tl-label tl-label--accent">Uitgelicht project</span>
+          <b>Waar staan de bomen van Amsterdam?</b>
+          <span>Een groenkaart van de hele stad uit open laserdata en infraroodfoto's. Schuif over de kaart van hoogte naar klassen.</span>
+          <span class="uitgelicht-pijl" aria-hidden="true">Bekijk het project →</span>
+        </a>
+      </div>
     </section>
 
     <section class="naam" aria-labelledby="naam-kop">
@@ -57,8 +66,8 @@
       <h2 id="naam-kop">Topos + logica</h2>
       <p class="groot"><b>Topos</b> is Grieks voor plaats. <b>Logica</b> is de manier waarop je ernaar kijkt. TopoLogica brengt die twee samen: ruimtelijke vragen helder uitzoeken, en de kennis doorgeven zodat je het daarna zelf kunt.</p>
       <div class="twee">
-        <a class="pijler tl-kaart" href="#diensten"><span class="tl-label tl-label--accent">Projecten</span><b>Ik zoek het voor je uit</b><span>Van ruwe data naar een analyse, kaart of webkaart waar je mee verder kunt.</span></a>
-        <a class="pijler tl-kaart" href="#training"><span class="tl-label tl-label--accent">Training</span><b>Ik leer het je</b><span>Lessen en workshops over ruimtelijke data, van eerste kaart tot eigen script.</span></a>
+        <a class="pijler tl-kaart" href="#diensten"><span class="tl-label tl-label--accent">Projecten</span><b>Van data naar antwoord</b><span>Van ruwe data naar een analyse, kaart of webkaart waar je mee verder kunt.</span></a>
+        <a class="pijler tl-kaart" href="#training"><span class="tl-label tl-label--accent">Training</span><b>Zelf aan de slag</b><span>Lessen en workshops over ruimtelijke data, van eerste kaart tot eigen script.</span></a>
       </div>
     </section>
 
@@ -98,22 +107,23 @@
       <div class="over-kop">
         <img class="portret" src="img/kilian-linnekamp.webp" width="220" height="220" style="width:220px;height:220px;max-width:100%;border-radius:50%;object-fit:cover" alt="Portret van Kilian Linnekamp" loading="lazy">
         <div>
-          <p class="tl-label tl-label--accent">Over mij</p>
+          <p class="tl-label tl-label--accent">Achter TopoLogica</p>
           <h2 id="over-kop">Kilian Linnekamp</h2>
           <p class="tl-label">Geodata-specialist en geodata-trainer</p>
         </div>
       </div>
       <div class="over-tekst">
-        <p>Als kind had ik een atlas en een rol overtrekpapier, en kon ik uren bezig zijn met het overtrekken van landsgrenzen en rivieren. Die liefde voor aardrijkskunde is gebleven, en ik ben dankbaar dat ik nog steeds dagelijks met geografische data en kaarten bezig ben.</p>
-        <p>Na vijf mooie en leerzame jaren als geodata-specialist en docent had ik mijn krachten en valkuilen duidelijk in kaart gebracht. Ik sloeg mijn eigen pad in en vond een nieuwe route: TopoLogica was geboren.</p>
+        <p>Achter TopoLogica zit Kilian Linnekamp, geodata-specialist en geodata-trainer. Als kind had hij een atlas en een rol overtrekpapier, en kon hij uren landsgrenzen en rivieren overtrekken. Die liefde voor aardrijkskunde is gebleven.</p>
+        <p>Na vijf jaar als geodata-specialist en docent, met zijn krachten en valkuilen helder in kaart, sloeg hij een eigen route in: TopoLogica.</p>
       </div>
     </section>
 
     <section id="contact" class="contact tl-kaart" aria-labelledby="contact-kop">
+      <svg class="globe globe-contact" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
       <div>
         <p class="tl-label tl-label--accent">Contact</p>
         <h2 id="contact-kop">Een ruimtelijke vraag, of zin om te leren?</h2>
-        <p>Stuur een mail of een bericht op LinkedIn. Ik denk graag mee.</p>
+        <p>Stuur een mail of een bericht op LinkedIn. TopoLogica denkt graag mee.</p>
       </div>
       <div class="contact-links">
         <a class="tl-knop" href="mailto:info@topologica.nl">info@topologica.nl</a>

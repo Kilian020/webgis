@@ -55,6 +55,8 @@
 /* Over mij */
 .over { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; }
 .over-tekst p { font-size: 1.1rem; }
+.over-kop { display: flex; flex-direction: column; gap: 20px; }
+.portret { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 3px solid var(--tl-bomen); background: var(--tl-vlak); }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: center; padding: 32px; }
@@ -62,6 +64,8 @@
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
 @media (max-width: 900px) {
+  .over-kop { flex-direction: row; align-items: center; }
+  .portret { width: 140px; height: 140px; }
   .held, .over, .contact, .training { grid-template-columns: 1fr; }
   .dienst-raster { grid-template-columns: 1fr; }
   .vijf-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -3,3 +3,5 @@ output/
 .env
 .ipynb_checkpoints/
 __pycache__/
+# grote PNG-exports: op de site staan de .webp-versies
+docs/img/boomdetectie/*.png

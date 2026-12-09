@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panden rond de Nieuwmarkt · TopoLogica</title>
+  <meta name="description" content="TopoLogica: topo-logisch geodata. Voorbeeldkaart met panden rond de Nieuwmarkt in Amsterdam, ingedeeld naar bouwperiode.">
+  <link rel="icon" href="img/TopoLogica-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#0E1210">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/topologica.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="site-kop">
+    <a class="tl-logo" href="./"><img src="img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44"></a>
+    <span class="tagline">topo-logisch geodata</span>
+  </header>
+
+  <main>
+    <p class="tl-label tl-label--accent">Voorbeeldkaart</p>
+    <h1>Panden rond de Nieuwmarkt, Amsterdam</h1>
+    <p class="ondertitel">Gebouwen ingedeeld naar bouwperiode (bron: BAG, PDOK)</p>
+    <div class="kaartblok">
+      <div id="map" role="region" aria-label="Kaart van panden rond de Nieuwmarkt, ingedeeld naar bouwperiode"></div>
+    </div>
+  </main>
+
+  <footer class="site-voet">
+    <p>Data: BAG (Kadaster) via PDOK. Analyse in Python, kaart met Leaflet.</p>
+    <p>TopoLogica · geodata specialist en trainer · <a href="mailto:info@topologica.nl">info@topologica.nl</a></p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

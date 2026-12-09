@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl" data-thema="licht">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TopoLogica · test lichte achtergrond</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/TopoLogica-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/topologica.css">
+  <style>
+    /* Lichte variant: zelfde variabelen, andere waarden.
+       Limoen is op licht te zwak als tekstkleur; daar neemt gras (#2F7245) het over. */
+    [data-thema="licht"] {
+      --tl-achtergrond: #EAF1EC;
+      --tl-vlak: #F6F9F7;
+      --tl-rand: #C9D6CD;
+      --tl-tekst: #0E1210;
+      --tl-tekst-zacht: #2A332E;
+      --tl-tekst-gedempt: #4A4F4C;
+      --accent-tekst: #2F7245;
+    }
+    [data-thema="donker"] { --accent-tekst: #9BE04A; }
+
+    body { margin: 0; background: var(--tl-achtergrond); color: var(--tl-tekst); font-family: 'Space Grotesk', sans-serif; transition: background .2s, color .2s; }
+    .kop { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; padding: 20px 16px; border-bottom: 1px solid var(--tl-rand); }
+    .kop img { display: block; height: 44px; width: auto; }
+    .logo-licht { display: none; }
+    [data-thema="licht"] .logo-licht { display: block; }
+    [data-thema="licht"] .logo-donker { display: none; }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
+    .label { font-family: 'JetBrains Mono', monospace; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-tekst); }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 8px 0 12px; }
+    p { color: var(--tl-tekst-zacht); line-height: 1.6; max-width: 60ch; }
+    a { color: var(--accent-tekst); }
+    .kaarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 32px 0; }
+    .kaart { background: var(--tl-vlak); border: 1px solid var(--tl-rand); border-radius: 8px; padding: 20px; }
+    .kaart h2 { font-size: 1.15rem; margin: 0 0 6px; }
+    .knop { display: inline-block; background: #9BE04A; color: #0E1210; font-weight: 700; padding: 12px 18px; border-radius: 4px; text-decoration: none; }
+    .wissel { font: inherit; font-size: .9rem; background: transparent; color: var(--tl-tekst); border: 1px solid var(--tl-rand); border-radius: 4px; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+    .formaten { display: flex; align-items: end; gap: 24px; flex-wrap: wrap; margin-top: 24px; }
+    .formaten img { display: block; }
+  </style>
+</head>
+<body>
+  <header class="kop">
+    <a href="./" aria-label="TopoLogica, naar de homepage">
+      <img class="logo-donker" src="img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44">
+      <img class="logo-licht" src="img/TopoLogica-logo-licht.svg" alt="TopoLogica" width="138" height="44">
+    </a>
+    <button class="wissel" type="button" id="wissel">Wissel naar donker</button>
+  </header>
+
+  <main>
+    <p class="label">Testpagina · niet gelinkt</p>
+    <h1>Bomen herkennen in heel Amsterdam</h1>
+    <p>Voorbeeldtekst om het logo, de kleuren en het contrast op een lichte achtergrond te beoordelen. Met open AHN-hoogtedata en luchtfoto's breng ik hoge en groene plekken in kaart. <a href="#">Lees meer over het project</a>.</p>
+    <a class="knop" href="#">Bekijk portfolio (PDF)</a>
+
+    <div class="kaarten">
+      <div class="kaart"><h2>Geodata-analyse</h2><p>Kaartlagen bewerken, combineren en analyseren in Python, QGIS en ArcGIS.</p></div>
+      <div class="kaart"><h2>Kaarten en webGIS</h2><p>Heldere kaarten en interactieve webkaarten voor rapport, website of presentatie.</p></div>
+      <div class="kaart"><h2>GIS-training</h2><p>Cursussen en workshops, opgebouwd van basis naar eigen analyse.</p></div>
+    </div>
+
+    <p class="label">Logo op verschillende formaten</p>
+    <div class="formaten">
+      <img class="logo-donker" src="img/TopoLogica-logo-donker.svg" alt="" height="64">
+      <img class="logo-licht" src="img/TopoLogica-logo-licht.svg" alt="" height="64">
+      <img class="logo-donker" src="img/TopoLogica-logo-donker.svg" alt="" height="32">
+      <img class="logo-licht" src="img/TopoLogica-logo-licht.svg" alt="" height="32">
+      <img class="logo-donker" src="img/TopoLogica-logo-donker.svg" alt="" height="24">
+      <img class="logo-licht" src="img/TopoLogica-logo-licht.svg" alt="" height="24">
+    </div>
+  </main>
+
+  <script>
+    var html = document.documentElement, knop = document.getElementById('wissel');
+    knop.addEventListener('click', function () {
+      var licht = html.getAttribute('data-thema') === 'licht';
+      html.setAttribute('data-thema', licht ? 'donker' : 'licht');
+      knop.textContent = licht ? 'Wissel naar licht' : 'Wissel naar donker';
+    });
+  </script>
+</body>
+</html>

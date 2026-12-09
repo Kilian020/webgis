@@ -1,0 +1,8 @@
+# QGIS Generated Color Map Export File
+INTERPOLATION:INTERPOLATED
+-0.40,23,29,26,255,-0.4 en lager
+-0.15,42,51,46,255,niet-groen (mediaan -0.15)
+-0.001,74,79,76,255,net onder de drempel
+0.00,47,114,69,255,drempel 0.0: groen
+0.26,79,168,90,255,groen (mediaan 0.26)
+0.60,155,224,74,255,0.6 en hoger

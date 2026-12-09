@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bomen herkennen in Amsterdam · deel 1 · TopoLogica</title>
+  <meta name="description" content="Met open laserdata (AHN5) en infraroodluchtfoto's een groenkaart van heel Amsterdam: in zes stappen van ruwe hoogtes naar bomen, laag groen en gras.">
+  <link rel="icon" href="img/TopoLogica-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#0E1210">
+  <meta property="og:title" content="Waar staan de bomen van Amsterdam? · deel 1">
+  <meta property="og:description" content="In zes stappen van open laserdata en infraroodfoto's naar een groenkaart van heel Amsterdam.">
+  <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
+  <link rel="stylesheet" href="css/topologica.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/project.css">
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="site-kop">
+    <a class="tl-logo" href="./"><img src="img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44"></a>
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <a href="boomdetectie.html" aria-current="page">Project</a>
+      <a href="./#diensten">Diensten</a>
+      <a href="./#over">Over mij</a>
+      <a href="./#contact">Contact</a>
+      <a class="nav-knop" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf">Portfolio (PDF)</a>
+    </nav>
+  </header>
+
+  <main class="project">
+    <section class="intro">
+      <p class="tl-label tl-label--accent">Project · Boomdetectie Amsterdam · deel 1</p>
+      <h1>Waar staan de bomen van Amsterdam?</h1>
+      <p class="lede">Met open data bouw ik een groenkaart van de hele stad: per halve meter boom, laag groen, gras of niet-groen. Hieronder de stappen van ruwe laserdata naar klassenkaart, getoond op een stuk stad rond het Surinameplein, de Schinkelbuurt en het Vondelpark.</p>
+      <ul class="feiten">
+        <li><span class="tl-label">Gebied</span><span>heel Amsterdam · 313 tegels van 1 km²</span></li>
+        <li><span class="tl-label">Resolutie</span><span>0,5 × 0,5 m</span></li>
+        <li><span class="tl-label">Data</span><span>AHN5 · CIR-luchtfoto 2023</span></li>
+        <li><span class="tl-label">Gereedschap</span><span>Python · QGIS</span></li>
+      </ul>
+    </section>
+
+    <section class="recept" aria-labelledby="recept-kop">
+      <div class="recept-tekst">
+        <p class="tl-label tl-label--accent">Het recept</p>
+        <h2 id="recept-kop">Hoog + groen = boom</h2>
+        <p>Een boom is hoog én groen. Hoogte komt uit laserdata (AHN5, 0,5 m), groen uit een infraroodluchtfoto (zomer 2023, 25 cm). Voor elke cel stelt de kaart twee vragen: is het groen, en hoe hoog is het?</p>
+      </div>
+      <ul class="klassen" aria-label="De vier klassen">
+        <li><i style="background:var(--tl-bomen)"></i><b>Boom</b><span>groen · ≥ 2,5 m</span></li>
+        <li><i style="background:var(--tl-struiken)"></i><b>Laag groen</b><span>groen · 0,5–2,5 m</span></li>
+        <li><i style="background:var(--tl-gras)"></i><b>Gras</b><span>groen · &lt; 0,5 m</span></li>
+        <li><i style="background:var(--tl-kaart-ondergrond)"></i><b>Niet-groen</b><span>daken, straat, water</span></li>
+      </ul>
+    </section>
+
+    <section class="stappen" aria-labelledby="stappen-kop" data-stappen>
+      <h2 id="stappen-kop" class="visueel-verborgen">De zes stappen</h2>
+      <div class="stap-tabs" role="tablist" aria-label="Kies een stap">
+        <button role="tab" id="tab-1" aria-controls="stap-1" aria-selected="true"><span>1</span> Hoogte</button>
+        <button role="tab" id="tab-2" aria-controls="stap-2" aria-selected="false" tabindex="-1"><span>2</span> Gaten dichten</button>
+        <button role="tab" id="tab-3" aria-controls="stap-3" aria-selected="false" tabindex="-1"><span>3</span> Infrarood</button>
+        <button role="tab" id="tab-4" aria-controls="stap-4" aria-selected="false" tabindex="-1"><span>4</span> NDVI</button>
+        <button role="tab" id="tab-5" aria-controls="stap-5" aria-selected="false" tabindex="-1"><span>5</span> Eerste kaart</button>
+        <button role="tab" id="tab-6" aria-controls="stap-6" aria-selected="false" tabindex="-1"><span>6</span> Rechtzetten</button>
+      </div>
+
+      <div class="stap-panelen">
+        <article class="stap" role="tabpanel" id="stap-1" aria-labelledby="tab-1">
+          <figure class="stap-beeld"><img src="img/boomdetectie/03_ndsm_v1.webp" width="1600" height="1467" alt="Hoogtekaart boven de grond (nDSM v1) rond het Surinameplein: gebouwen en water zijn leeg"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Stap 1 · nDSM v1</p>
+            <h3>Hoogte boven de grond</h3>
+            <p>Laserdata geeft twee hoogtes: het oppervlak dat de laser als eerste raakt (DSM) en de grond (DTM). Het verschil is de hoogte van alles wat erop staat. Onder gebouwen, op water en bij auto's is de grond niet te meten. Daar blijft de kaart leeg.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>Kronen boven water en gebouwen vallen weg: daar ontbreekt de grondhoogte, dus is hun hoogte niet te berekenen.</p>
+            <div class="legenda-balk"><span>0 m</span><i style="background:linear-gradient(90deg,#440154,#31688E,#35B779,#FDE725)"></i><span>hoog</span></div>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-2" aria-labelledby="tab-2" hidden>
+          <figure class="stap-beeld"><img src="img/boomdetectie/04_ndsm_v2.webp" width="1600" height="1467" loading="lazy" alt="Hoogtekaart met opgevulde grond (nDSM v2): kronen boven water zijn terug"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Stap 2 · nDSM v2</p>
+            <h3>De gaten dichten</h3>
+            <p>De ontbrekende grond vul ik in vanuit het maaiveld eromheen (interpolatie, tot 50 m ver) en de hoogte reken ik opnieuw uit. De kronen boven water en langs gebouwen zijn terug. Nieuwe vraag: een dak van 12 m en een boom van 12 m zijn even hoog. Wat is boom?</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>De kronen boven het water zijn terug. De ingevulde grond is wel een schatting.</p>
+            <div class="legenda-balk"><span>0 m</span><i style="background:linear-gradient(90deg,#440154,#31688E,#35B779,#FDE725)"></i><span>hoog</span></div>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-3" aria-labelledby="tab-3" hidden>
+          <figure class="stap-beeld"><img src="img/boomdetectie/05_cir.webp" width="1600" height="1467" loading="lazy" alt="Infraroodluchtfoto (CIR) waarin vegetatie felrood kleurt"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Stap 3 · CIR-luchtfoto</p>
+            <h3>Kijken in infrarood</h3>
+            <p>Een CIR-luchtfoto heeft een nabij-infraroodband in plaats van blauw. Gezonde bladeren weerkaatsen veel infrarood en kleuren daardoor felrood. Met 25 cm per pixel (zomer 2023) is de foto fijn genoeg voor losse kronen. Een satellietbeeld van 10 m is dat niet.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>Kronen kleuren felrood, daken en straat grijsblauw. Infrarood scheidt levend groen van de rest.</p>
+            <ul class="legenda-rij"><li><i style="background:#D0303C"></i>levend blad</li><li><i style="background:#8FA3B5"></i>daken, straat</li><li><i style="background:#1A1F2A"></i>water, schaduw</li></ul>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-4" aria-labelledby="tab-4" hidden>
+          <figure class="stap-beeld"><img src="img/boomdetectie/06_ndvi.webp" width="1600" height="1467" loading="lazy" alt="NDVI-kaart: grijs is niet groen, groen is begroeid"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Stap 4 · NDVI</p>
+            <h3>Groen in één getal</h3>
+            <p><span class="tl-cijfer">NDVI = (infrarood − rood) / (infrarood + rood)</span>. De waarde loopt van −1 tot +1: hoe hoger, hoe groener. Ik bereken hem op 25 cm en middel naar 0,5 m, zodat hij op de hoogtekaart past. Boven 0,0 telt een cel als groen: die grens volgde uit 360 punten die met de hand op de luchtfoto zijn gecontroleerd.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>Op de drempel van 0,0 gaat grijs over in groen. Hier beslist de kaart wat groen is.</p>
+            <div class="legenda-balk"><span>−0,4</span><i style="background:linear-gradient(90deg,#171D1A 0%,#2A332E 25%,#4A4F4C 39.9%,#2F7245 40%,#4FA85A 66%,#9BE04A 100%)"></i><span>0,6</span></div>
+            <p class="legenda-noot">De sprong van grijs naar groen ligt op 0,0.</p>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-5" aria-labelledby="tab-5" hidden>
+          <figure class="stap-beeld"><img src="img/boomdetectie/07_klassen_v1.webp" width="1600" height="1467" loading="lazy" alt="Eerste klassenkaart met een rand van gras en struik rond de kronen"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Stap 5 · klassenkaart v1</p>
+            <h3>De eerste kaart, en een rand</h3>
+            <p>Hoogte en groen samen geven de eerste klassenkaart. Maar rond elke kroon zit een rand van gras en struik die er niet is. De oorzaak: de luchtfoto is schuin genomen. Hoe hoger de boom, hoe verder zijn kroon in de foto verschuift, tot meters ver.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>De groene kroon ligt naast de echte kroon uit de hoogtekaart, omdat de foto schuin is genomen.</p>
+            <ul class="legenda-rij"><li><i style="background:var(--tl-bomen)"></i>boom</li><li><i style="background:var(--tl-struiken)"></i>laag groen</li><li><i style="background:var(--tl-gras)"></i>gras</li></ul>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-6" aria-labelledby="tab-6" hidden>
+          <figure class="stap-beeld"><img src="img/boomdetectie/08_klassen_v2.webp" width="1600" height="1467" loading="lazy" alt="Gecorrigeerde klassenkaart: de rand rond de kronen is verdwenen"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Stap 6 · klassenkaart v2</p>
+            <h3>Rechtzetten</h3>
+            <ol class="drie">
+              <li><b>Verschuiving corrigeren.</b> Die groeit met de hoogte (±0,17 m per meter boom). Per blok van 500 m schuif ik de groenkaart terug.</li>
+              <li><b>Schaduwring weghalen.</b> De strook achter de kroon die de camera niet kon zien.</li>
+              <li><b>Opnieuw invullen.</b> Die cellen krijgen de klasse van de meerderheid binnen 3 m.</li>
+            </ol>
+            <p class="score"><span class="tl-cijfer">86,7%</span> juist op een blinde steekproef na stap 1, en <span class="tl-cijfer">97%</span> voor groen tegenover niet-groen. Stap 2 en 3 zijn nog niet apart gemeten.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>Dezelfde boom: de rand van nepgras en nepstruik is weg. Die cellen zijn opnieuw ingevuld vanuit de omgeving.</p>
+            <ul class="legenda-rij"><li><i style="background:var(--tl-bomen)"></i>boomvlak</li><li><i style="background:var(--tl-struiken)"></i>laag groen</li><li><i style="background:var(--tl-gras)"></i>gras</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="stap-nav">
+        <button class="stap-vorige" type="button" aria-label="Vorige stap">←</button>
+        <span class="stap-teller tl-label" aria-live="polite">Stap 1 van 6</span>
+        <button class="stap-volgende" type="button" aria-label="Volgende stap">→</button>
+      </div>
+    </section>
+
+    <section class="vervolg" aria-labelledby="vervolg-kop">
+      <p class="tl-label tl-label--accent">Wordt vervolgd</p>
+      <h2 id="vervolg-kop">Wat komt</h2>
+      <ol class="route">
+        <li class="nu"><span class="tl-label">Deel 1 · nu</span><b>Hoog en groen herkennen</b><span>Een klassenkaart van heel Amsterdam, gebouwd uit open laserdata en infraroodluchtfoto's.</span></li>
+        <li><span class="tl-label">Deel 2</span><b>Losse boomkronen</b><span>Kronen scheiden en tellen, en vergelijken met het bomenregister van de gemeente.</span></li>
+        <li><span class="tl-label">Deel 3</span><b>3-30-300 per buurt</b><span>Zie je 3 bomen vanuit huis, is 30% van je buurt kroon, en ligt er een park binnen 300 m?</span></li>
+      </ol>
+      <div class="meedenken tl-kaart">
+        <p class="tl-label tl-label--accent">Denk je mee?</p>
+        <p class="vraag">Hoe zou jij de grens tussen gras, struik en boom scherper krijgen?</p>
+        <a class="tl-knop" href="mailto:info@topologica.nl?subject=Boomdetectie%20Amsterdam">Stuur een mail</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-voet">
+    <p>Bronnen: AHN5 en Luchtfoto/CIR 2023 (Beeldmateriaal Nederland) via PDOK. Bewerking: TopoLogica.</p>
+    <p>TopoLogica · geodata specialist en trainer · <a href="mailto:info@topologica.nl">info@topologica.nl</a></p>
+  </footer>
+
+  <script src="js/stappen.js"></script>
+</body>
+</html>

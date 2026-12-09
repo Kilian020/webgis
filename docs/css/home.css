@@ -1,0 +1,72 @@
+/* Landingspagina. Kleuren en lettertypen uit topologica.css. */
+.home section { margin-bottom: 80px; }
+.home section[id] { scroll-margin-top: 24px; }
+
+.held { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; margin-top: 16px; }
+.held h1 { margin: 10px 0 16px; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.knop-rand {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px;
+  border: 1px solid var(--tl-rand); border-radius: var(--tl-radius);
+  color: var(--tl-tekst); text-decoration: none; font-weight: 600;
+}
+.knop-rand:hover { border-color: var(--tl-bomen); color: var(--tl-bomen); }
+
+/* Voor/na-schuif */
+.vergelijk { position: relative; margin: 0; border: 1px solid var(--tl-rand); border-radius: 6px; overflow: hidden; background: var(--tl-vlak); }
+.vergelijk img { display: block; width: 100%; height: auto; }
+.vergelijk-boven { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos)); }
+.vergelijk-lijn { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: var(--tl-bomen); pointer-events: none; }
+.vergelijk-lijn::after {
+  content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 44px; height: 44px; border-radius: 50%; background: var(--tl-bomen); color: var(--tl-achtergrond);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px;
+}
+.vergelijk-label { position: absolute; bottom: 12px; background: var(--tl-achtergrond); padding: 6px 10px; border-radius: 4px; color: var(--tl-tekst); pointer-events: none; }
+.vergelijk-label.links { left: 12px; }
+.vergelijk-label.rechts { right: 12px; color: var(--tl-bomen); }
+.vergelijk-schuif { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.vergelijk-schuif:focus-visible + * , .vergelijk:focus-within { outline: 2px solid var(--tl-bomen); outline-offset: 2px; }
+
+/* Naam */
+.groot { font-size: 1.3rem; line-height: 1.5; max-width: 52ch; }
+.groot b { color: var(--tl-bomen); }
+.twee { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.pijler { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--tl-tekst-zacht); }
+.pijler b { font-size: 1.4rem; color: var(--tl-tekst); }
+.pijler:hover { border-color: var(--tl-bomen); color: var(--tl-tekst-zacht); }
+
+/* Diensten */
+.dienst-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dienst-raster h3 { margin: 8px 0; }
+.dienst-raster p { margin: 0; }
+.training { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: center; }
+.training h3 { margin: 8px 0; }
+.training p { margin: 0; }
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { font-family: var(--tl-font-mono); font-size: 0.85rem; border: 1px solid var(--tl-rand); border-radius: 999px; padding: 6px 12px; color: var(--tl-tekst); }
+
+/* 5 B's */
+.vijf-b { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.vijf-b li { background: var(--tl-vlak); border: 1px solid var(--tl-rand); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--tl-tekst-zacht); font-size: 0.95rem; }
+.vijf-b .tl-cijfer { font-size: 1.4rem; font-weight: 700; }
+.vijf-b b { font-size: 1.2rem; color: var(--tl-tekst); }
+
+/* Over mij */
+.over { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px; }
+.over-tekst p { font-size: 1.1rem; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 24px; align-items: center; padding: 32px; }
+.contact h2 { margin: 6px 0 8px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .held, .over, .contact, .training { grid-template-columns: 1fr; }
+  .dienst-raster { grid-template-columns: 1fr; }
+  .vijf-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .twee { grid-template-columns: 1fr; }
+  .vijf-b { grid-template-columns: 1fr; }
+}

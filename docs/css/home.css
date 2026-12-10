@@ -87,3 +87,10 @@
 @media (max-width: 900px) {
   .globe-held { width: 520px; left: -260px; top: -200px; }
 }
+
+/* Schuif-aanwijzing, portfolio-links */
+.schuif-hint { margin: 0; color: var(--tl-tekst-zacht); }
+.schuif-hint span { color: var(--tl-bomen); font-size: 1.1em; margin-right: 4px; }
+.pijler-link { margin-top: auto; padding-top: 10px; color: var(--tl-bomen); font-weight: 600; text-decoration: none; }
+.pijler-link:hover { text-decoration: underline; }
+.training-knop { margin-top: 16px; }

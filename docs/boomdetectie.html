@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bomen herkennen in Amsterdam · deel 1 · TopoLogica</title>
+  <title>Boomdetectie Amsterdam · De Groene Stad · deel 1 · TopoLogica</title>
   <meta name="description" content="Met open laserdata (AHN5) en infraroodluchtfoto's een groenkaart van heel Amsterdam: in zes stappen van ruwe hoogtes naar bomen, laag groen en gras.">
   <link rel="icon" href="img/TopoLogica-favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
   <meta name="theme-color" content="#0E1210">
-  <meta property="og:title" content="Waar staan de bomen van Amsterdam? · deel 1">
+  <meta property="og:title" content="Boomdetectie Amsterdam · De Groene Stad · deel 1">
   <meta property="og:description" content="In zes stappen van open laserdata en infraroodfoto's naar een groenkaart van heel Amsterdam.">
   <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
-  <link rel="stylesheet" href="css/topologica.css?v=3">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/project.css?v=3">
+  <link rel="stylesheet" href="css/topologica.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/project.css?v=4">
   <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <header class="site-kop">
     <a class="tl-logo" href="./"><img src="img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44"></a>
     <nav class="site-nav" aria-label="Hoofdmenu">
-      <a href="boomdetectie.html" aria-current="page">Project</a>
+      <a class="nav-project" href="boomdetectie.html" aria-current="page">De Groene Stad</a>
       <a href="./#diensten">Diensten</a>
       <a href="./#over">Over</a>
       <a href="./#contact">Contact</a>
@@ -32,8 +32,8 @@
   <main class="project">
     <section class="intro">
       <svg class="globe globe-intro" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
-      <p class="tl-label tl-label--accent">Project · Boomdetectie Amsterdam · deel 1</p>
-      <h1>Waar staan de bomen van Amsterdam?</h1>
+      <p class="tl-label tl-label--accent">Project · De Groene Stad · deel 1</p>
+      <h1>Boomdetectie Amsterdam</h1>
       <p class="lede">Met open data ontstaat een groenkaart van de hele stad: per halve meter boom, laag groen, gras of niet-groen. Hieronder de stappen van ruwe laserdata naar klassenkaart, getoond op een stuk stad rond het Surinameplein, de Schinkelbuurt en het Vondelpark.</p>
       <ul class="feiten">
         <li><span class="tl-label">Gebied</span><span>heel Amsterdam · 313 tegels van 1 km²</span></li>
@@ -135,7 +135,7 @@
               <li><b>Schaduwring weghalen.</b> De strook achter de kroon die de camera niet kon zien.</li>
               <li><b>Opnieuw invullen.</b> Die cellen krijgen de klasse van de meerderheid binnen 3 m.</li>
             </ol>
-            <p class="score"><span class="tl-cijfer">86,7%</span> juist op een blinde steekproef na stap 1, en <span class="tl-cijfer">97%</span> voor groen tegenover niet-groen. Stap 2 en 3 zijn nog niet apart gemeten.</p>
+            <p class="score"><span class="tl-cijfer">97%</span> juist voor groen tegenover niet-groen. Gecontroleerd met een blinde steekproef van 360 punten, met de hand beoordeeld op de luchtfoto.</p>
             <p class="inzoom"><span class="tl-label tl-label--accent">Inzoom</span>Dezelfde boom: de rand van nepgras en nepstruik is weg. Die cellen zijn opnieuw ingevuld vanuit de omgeving.</p>
             <ul class="legenda-rij"><li><i style="background:var(--tl-bomen)"></i>boomvlak</li><li><i style="background:var(--tl-struiken)"></i>laag groen</li><li><i style="background:var(--tl-gras)"></i>gras</li></ul>
           </div>

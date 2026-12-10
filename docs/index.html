@@ -12,17 +12,17 @@
   <meta property="og:title" content="TopoLogica · geodata-specialist en GIS-trainer">
   <meta property="og:description" content="Ruimtelijke vragen helder beantwoord, en de kennis om het zelf te doen.">
   <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
-  <link rel="stylesheet" href="css/topologica.css?v=3">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/project.css?v=3">
-  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/topologica.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/project.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=4">
   <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
   <header class="site-kop">
     <a class="tl-logo" href="./"><img src="img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44"></a>
     <nav class="site-nav" aria-label="Hoofdmenu">
-      <a href="boomdetectie.html">Project</a>
+      <a class="nav-project" href="boomdetectie.html">De Groene Stad</a>
       <a href="./#diensten">Diensten</a>
       <a href="./#over">Over</a>
       <a href="./#contact">Contact</a>
@@ -39,10 +39,11 @@
         <p class="lede">TopoLogica zoekt ruimtelijke vragen uit met geodata, en helpt professionals, teams en studenten zelf werken met GIS en ruimtelijke data.</p>
         <div class="knoppen">
           <a class="tl-knop" href="#diensten">Wat TopoLogica doet</a>
-          <a class="knop-rand" href="boomdetectie.html">Bekijk het project</a>
+          <a class="knop-rand" href="boomdetectie.html">De Groene Stad →</a>
         </div>
       </div>
       <div class="held-kaart">
+        <p class="schuif-hint tl-label"><span aria-hidden="true">⟷</span> Sleep over de kaart: van hoogte naar bomen, laag groen en gras</p>
         <figure class="vergelijk" style="--pos:50%">
           <img src="img/boomdetectie/04_ndsm_v2.webp" width="1600" height="1467" alt="Hoogtekaart van het Surinameplein en de rand van het Vondelpark">
           <img class="vergelijk-boven" src="img/boomdetectie/08_klassen_v2.webp" width="1600" height="1467" alt="Klassenkaart met bomen, laag groen en gras van hetzelfde gebied">
@@ -53,9 +54,9 @@
           <input id="vergelijk-schuif" class="vergelijk-schuif" type="range" min="0" max="100" value="50">
         </figure>
         <a class="uitgelicht" href="boomdetectie.html">
-          <span class="tl-label tl-label--accent">Uitgelicht project</span>
-          <b>Waar staan de bomen van Amsterdam?</b>
-          <span>Een groenkaart van de hele stad uit open laserdata en infraroodfoto's. Schuif over de kaart van hoogte naar klassen.</span>
+          <span class="tl-label tl-label--accent">De Groene Stad</span>
+          <b>Boomdetectie in Amsterdam</b>
+          <span>Een groenkaart van de hele stad uit open laserdata en infraroodfoto's.</span>
           <span class="uitgelicht-pijl" aria-hidden="true">Bekijk het project →</span>
         </a>
       </div>
@@ -66,8 +67,8 @@
       <h2 id="naam-kop">Topos + logica</h2>
       <p class="groot"><b>Topos</b> is Grieks voor plaats. <b>Logica</b> is de manier waarop je ernaar kijkt. TopoLogica brengt die twee samen: ruimtelijke vragen helder uitzoeken, en de kennis doorgeven zodat je het daarna zelf kunt.</p>
       <div class="twee">
-        <a class="pijler tl-kaart" href="#diensten"><span class="tl-label tl-label--accent">Projecten</span><b>Van data naar antwoord</b><span>Van ruwe data naar een analyse, kaart of webkaart waar je mee verder kunt.</span></a>
-        <a class="pijler tl-kaart" href="#training"><span class="tl-label tl-label--accent">Training</span><b>Zelf aan de slag</b><span>Lessen en workshops over ruimtelijke data, van eerste kaart tot eigen script.</span></a>
+        <div class="pijler tl-kaart"><span class="tl-label tl-label--accent">Projecten</span><b>Van data naar antwoord</b><span>Van ruwe data naar een analyse, kaart of webkaart waar je mee verder kunt.</span><a class="pijler-link" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf#page=2">Bekijk eerder werk in het portfolio →</a></div>
+        <div class="pijler tl-kaart"><span class="tl-label tl-label--accent">Training</span><b>Zelf aan de slag</b><span>Lessen en workshops over ruimtelijke data, van eerste kaart tot eigen script.</span><a class="pijler-link" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf#page=5">Bekijk onderwijservaring in het portfolio →</a></div>
       </div>
     </section>
 
@@ -77,13 +78,14 @@
       <div class="dienst-raster">
         <article class="tl-kaart"><span class="tl-label">01 · Project</span><h3>Geodata-analyse</h3><p>Ruimtelijke vragen beantwoorden met data: combineren, rekenen en controleren, in Python, QGIS of ArcGIS Pro.</p></article>
         <article class="tl-kaart"><span class="tl-label">02 · Project</span><h3>Cartografie</h3><p>Kaarten die in één oogopslag vertellen wat er speelt, voor rapport, presentatie of publicatie.</p></article>
-        <article class="tl-kaart"><span class="tl-label">03 · Project</span><h3>WebGIS</h3><p>Interactieve kaarten op het web, zoals de projectpagina over de bomen van Amsterdam.</p></article>
+        <article class="tl-kaart"><span class="tl-label">03 · Project</span><h3>WebGIS</h3><p>Interactieve kaarten op het web, afgestemd op huisstijl en publiek. Zoals <a href="boomdetectie.html">De Groene Stad</a>.</p></article>
       </div>
       <div id="training" class="training tl-kaart">
         <div>
           <span class="tl-label tl-label--accent">Training</span>
           <h3>Leren werken met ruimtelijke data</h3>
           <p>Op maat, voor teams of individueel, van basis tot gevorderd.</p>
+          <a class="knop-rand training-knop" href="TopoLogica_portfolio_Kilian_Linnekamp.pdf#page=5">Onderwijservaring bekijken (portfolio)</a>
         </div>
         <ul class="tags" aria-label="Trainingsonderwerpen">
           <li>Basis GIS</li><li>ArcGIS Pro</li><li>QGIS</li><li>ModelBuilder</li><li>FME</li><li>Python</li>

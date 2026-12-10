@@ -83,3 +83,7 @@ html, body { overflow-x: clip; }
   .globe-intro { width: 420px; right: -220px; top: -120px; }
   .globe-vervolg { display: none; }
 }
+
+/* Uitgelicht project in het menu */
+.site-nav a.nav-project { background: var(--tl-teal); color: var(--tl-achtergrond); font-weight: 600; border-radius: var(--tl-radius); padding: 8px 12px; }
+.site-nav a.nav-project:hover, .site-nav a.nav-project[aria-current="page"] { background: var(--tl-bomen); color: var(--tl-achtergrond); }

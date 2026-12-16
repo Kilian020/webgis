@@ -87,3 +87,14 @@ html, body { overflow-x: clip; }
 /* Uitgelicht project in het menu */
 .site-nav a.nav-project { background: var(--tl-teal); color: var(--tl-achtergrond); font-weight: 600; border-radius: var(--tl-radius); padding: 8px 12px; }
 .site-nav a.nav-project:hover, .site-nav a.nav-project[aria-current="page"] { background: var(--tl-bomen); color: var(--tl-achtergrond); }
+
+/* Colofon en privacy */
+.colofon section { margin-bottom: 48px; max-width: 760px; }
+.colofon h2 { margin: 6px 0 12px; }
+.colofon ul { padding-left: 1.2em; color: var(--tl-tekst-zacht); line-height: 1.6; }
+.colofon li { margin-bottom: 6px; }
+.colofon li b { color: var(--tl-tekst); }
+.gegevens { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; }
+.gegevens dt { font-family: var(--tl-font-mono); font-size: 0.85rem; color: var(--tl-tekst-gedempt); padding-top: 2px; }
+.gegevens dd { margin: 0; color: var(--tl-tekst); }
+@media (max-width: 560px) { .gegevens { grid-template-columns: 1fr; gap: 2px; } .gegevens dd { margin-bottom: 10px; } }

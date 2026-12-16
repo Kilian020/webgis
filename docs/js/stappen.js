@@ -20,7 +20,8 @@
     });
     if (focus) tabs[i].focus();
     tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    teller.textContent = 'Stap ' + (i + 1) + ' van ' + tabs.length;
+    var en = document.documentElement.lang === 'en';
+    teller.textContent = (en ? 'Step ' : 'Stap ') + (i + 1) + (en ? ' of ' : ' van ') + tabs.length;
     vorige.disabled = i === 0;
     volgende.disabled = i === tabs.length - 1;
     // volgende afbeelding alvast laden

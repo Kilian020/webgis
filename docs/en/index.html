@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TopoLogica · geodata specialist and GIS trainer</title>
+  <meta name="description" content="TopoLogica: geodata analysis, cartography and webGIS, and training in GIS, ArcGIS Pro, QGIS, ModelBuilder, FME and Python. Now: detecting trees across Amsterdam with open data.">
+  <link rel="icon" href="../img/TopoLogica-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#0E1210">
+  <link rel="alternate" hreflang="nl" href="https://topologica.nl/">
+  <link rel="alternate" hreflang="en" href="https://topologica.nl/en/">
+  <meta property="og:title" content="TopoLogica · geodata specialist and GIS trainer">
+  <meta property="og:description" content="Spatial questions answered clearly, and the know-how to do it yourself.">
+  <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
+  <link rel="stylesheet" href="../css/topologica.css?v=4">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link rel="stylesheet" href="../css/project.css?v=7">
+  <link rel="stylesheet" href="../css/home.css?v=4">
+  <link rel="preload" href="../fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="site-kop">
+    <a class="tl-logo" href="./"><img src="../img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44"></a>
+    <nav class="site-nav" aria-label="Main menu">
+      <a class="nav-project" href="boomdetectie.html">The Green City</a>
+      <a href="./#diensten">Services</a>
+      <a href="./#over">About</a>
+      <a href="./#contact">Contact</a>
+      <a class="nav-knop" href="../TopoLogica_portfolio_Kilian_Linnekamp.pdf" hreflang="nl">Portfolio (PDF, Dutch)</a>
+      <div class="taal" role="group" aria-label="Language"><a href="../" hreflang="nl" lang="nl" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true" focusable="false"><rect width="9" height="2" fill="#AE1C28"/><rect y="2" width="9" height="2" fill="#FFFFFF"/><rect y="4" width="9" height="2" fill="#21468B"/></svg><span>NL</span></a><a href="./" hreflang="en" lang="en" aria-current="true" title="English"><svg viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a></div>
+    </nav>
+  </header>
+
+  <main class="home">
+    <section class="held" aria-labelledby="held-kop">
+      <svg class="globe globe-held" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
+      <div class="held-tekst">
+        <p class="tl-label tl-label--accent">Geodata analysis · cartography · webGIS · GIS training</p>
+        <h1 id="held-kop">Geodata, logically mapped</h1>
+        <p class="lede">TopoLogica investigates spatial questions with geodata, and helps professionals, teams and students work with GIS and spatial data themselves.</p>
+        <div class="knoppen">
+          <a class="tl-knop" href="#diensten">What TopoLogica does</a>
+          <a class="knop-rand" href="boomdetectie.html">The Green City →</a>
+        </div>
+      </div>
+      <div class="held-kaart">
+        <p class="schuif-hint tl-label"><span aria-hidden="true">⟷</span> Drag across the map: from height to trees, low green and grass</p>
+        <figure class="vergelijk" style="--pos:50%">
+          <img src="../img/boomdetectie/04_ndsm_v2.webp" width="1600" height="1467" alt="Height map of the Surinameplein and the edge of the Vondelpark">
+          <img class="vergelijk-boven" src="../img/boomdetectie/08_klassen_v2.webp" width="1600" height="1467" alt="Class map with trees, low green and grass of the same area">
+          <span class="vergelijk-lijn" aria-hidden="true"></span>
+          <span class="vergelijk-label links tl-label">Height</span>
+          <span class="vergelijk-label rechts tl-label">Classes</span>
+          <label class="visueel-verborgen" for="vergelijk-schuif">Slide between height map and class map</label>
+          <input id="vergelijk-schuif" class="vergelijk-schuif" type="range" min="0" max="100" value="50">
+        </figure>
+        <a class="uitgelicht" href="boomdetectie.html">
+          <span class="tl-label tl-label--accent">The Green City</span>
+          <b>Tree detection in Amsterdam</b>
+          <span>A green map of the whole city from open laser data and infrared photos.</span>
+          <span class="uitgelicht-pijl" aria-hidden="true">View the project →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="naam" aria-labelledby="naam-kop">
+      <p class="tl-label tl-label--accent">The name</p>
+      <h2 id="naam-kop">Topos + logic</h2>
+      <p class="groot"><b>Topos</b> is Greek for place. <b>Logic</b> is the way you look at it. TopoLogica brings the two together: investigating spatial questions clearly, and passing on the knowledge so you can do it yourself afterwards.</p>
+      <div class="twee">
+        <div class="pijler tl-kaart"><span class="tl-label tl-label--accent">Projects</span><b>From data to answer</b><span>From raw data to an analysis, map or web map you can work with.</span><a class="pijler-link" href="../TopoLogica_portfolio_Kilian_Linnekamp.pdf#page=2">See previous work in the portfolio (Dutch) →</a></div>
+        <div class="pijler tl-kaart"><span class="tl-label tl-label--accent">Training</span><b>Do it yourself</b><span>Lessons and workshops on spatial data, from first map to your own script.</span><a class="pijler-link" href="../TopoLogica_portfolio_Kilian_Linnekamp.pdf#page=5">See teaching experience in the portfolio (Dutch) →</a></div>
+      </div>
+    </section>
+
+    <section id="diensten" class="diensten" aria-labelledby="diensten-kop">
+      <p class="tl-label tl-label--accent">What TopoLogica can do for you</p>
+      <h2 id="diensten-kop">Services</h2>
+      <div class="dienst-raster">
+        <article class="tl-kaart"><span class="tl-label">01 · Project</span><h3>Geodata analysis</h3><p>Answering spatial questions with data: combining, calculating and checking, in Python, QGIS or ArcGIS Pro.</p></article>
+        <article class="tl-kaart"><span class="tl-label">02 · Project</span><h3>Cartography</h3><p>Maps that show at a glance what is going on, for reports, presentations or publications.</p></article>
+        <article class="tl-kaart"><span class="tl-label">03 · Project</span><h3>WebGIS</h3><p>Interactive maps on the web, tailored to brand and audience. Like <a href="boomdetectie.html">The Green City</a>.</p></article>
+      </div>
+      <div id="training" class="training tl-kaart">
+        <div>
+          <span class="tl-label tl-label--accent">Training</span>
+          <h3>Learning to work with spatial data</h3>
+          <p>Tailor-made, for teams or individuals, from basic to advanced.</p>
+          <a class="knop-rand training-knop" href="../TopoLogica_portfolio_Kilian_Linnekamp.pdf#page=5">See teaching experience (portfolio, Dutch)</a>
+        </div>
+        <ul class="tags" aria-label="Training topics">
+          <li>GIS basics</li><li>ArcGIS Pro</li><li>QGIS</li><li>ModelBuilder</li><li>FME</li><li>Python</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="werkwijze" aria-labelledby="werkwijze-kop">
+      <p class="tl-label tl-label--accent">Approach</p>
+      <h2 id="werkwijze-kop">The 5 B's</h2>
+      <ol class="vijf-b">
+        <li><span class="tl-cijfer">1</span><b>Begrijpen · Understand</b><span>The question behind the question, and what the data can and cannot do.</span></li>
+        <li><span class="tl-cijfer">2</span><b>Bouwen · Build</b><span>The analysis, map or workflow, step by step.</span></li>
+        <li><span class="tl-cijfer">3</span><b>Bevestigen · Confirm</b><span>Checking against reality, with a sample or validation.</span></li>
+        <li><span class="tl-cijfer">4</span><b>Beschermen · Protect</b><span>Careful with data, sources and privacy.</span></li>
+        <li><span class="tl-cijfer">5</span><b>Borgen · Secure</b><span>Documentation and handover, so it keeps working.</span></li>
+      </ol>
+    </section>
+
+    <section id="over" class="over" aria-labelledby="over-kop">
+      <div class="over-kop">
+        <img class="portret" src="../img/kilian-linnekamp.webp" width="220" height="220" style="width:220px;height:220px;max-width:100%;border-radius:50%;object-fit:cover" alt="Portrait of Kilian Linnekamp" loading="lazy">
+        <div>
+          <p class="tl-label tl-label--accent">Behind TopoLogica</p>
+          <h2 id="over-kop">Kilian Linnekamp</h2>
+          <p class="tl-label">Geodata specialist and geodata trainer</p>
+        </div>
+      </div>
+      <div class="over-tekst">
+        <p>Behind TopoLogica is Kilian Linnekamp, geodata specialist and geodata trainer. As a child he had an atlas and a roll of tracing paper, and could spend hours tracing borders and rivers. That love of geography has stayed.</p>
+        <p>After five years as a geodata specialist and lecturer, with his strengths and pitfalls clearly mapped, he set out on his own route: TopoLogica.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact tl-kaart" aria-labelledby="contact-kop">
+      <svg class="globe globe-contact" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
+      <div>
+        <p class="tl-label tl-label--accent">Contact</p>
+        <h2 id="contact-kop">A spatial question, or want to get started with GIS yourself?</h2>
+        <p>Send an email or a message on LinkedIn. TopoLogica is happy to think along.</p>
+      </div>
+      <div class="contact-links">
+        <a class="tl-knop" href="mailto:info@topologica.nl">info@topologica.nl</a>
+        <a class="knop-rand" href="https://www.linkedin.com/in/kilian-linnekamp" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-voet">
+    <p>TopoLogica · Chamber of Commerce (KvK) 42183520 · VAT ID NL003081678B84 · <a href="mailto:info@topologica.nl">info@topologica.nl</a> · <a href="../colofon.html" hreflang="nl">Colophon and privacy (Dutch)</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      var f = document.querySelector('.vergelijk'), s = document.getElementById('vergelijk-schuif');
+      if (!f || !s) return;
+      s.addEventListener('input', function () { f.style.setProperty('--pos', s.value + '%'); });
+    })();
+  </script>
+  <script data-goatcounter="https://topologica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <a class="naar-boven" href="#" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><text x="12" y="7.2" text-anchor="middle">N</text><path d="M12 9 L16.5 20 L12 17.4 Z" class="nb-vol"/><path d="M12 9 L7.5 20 L12 17.4 Z" class="nb-rand"/></svg>
+    <span class="naar-boven-tekst">Back to top</span>
+  </a>
+  <script>
+    (function () {
+      var k = document.querySelector('.naar-boven'); if (!k) return;
+      var rust = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function check() { k.classList.toggle('zichtbaar', window.scrollY > 400); }
+      window.addEventListener('scroll', check, { passive: true }); check();
+      k.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: rust ? 'auto' : 'smooth' }); });
+    })();
+  </script>
+</body>
+</html>

@@ -119,3 +119,11 @@ html, body { overflow-x: clip; }
 .naar-boven:hover .naar-boven-tekst, .naar-boven:focus-visible .naar-boven-tekst { max-width: 120px; }
 @media (max-width: 560px) { .naar-boven { right: 16px; bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { .naar-boven, .naar-boven-tekst { transition: none; } }
+
+/* Taalkeuze NL / EN */
+.taal { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--tl-rand); border-radius: 999px; }
+.site-nav .taal a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; font-family: var(--tl-font-mono); font-size: 0.75rem; letter-spacing: .08em; color: var(--tl-tekst-gedempt); }
+.taal svg { width: 18px; height: 12px; border-radius: 2px; flex: none; opacity: .55; transition: opacity .2s; }
+.site-nav .taal a[aria-current] { background: var(--tl-rand); color: var(--tl-tekst); }
+.taal a[aria-current] svg, .taal a:hover svg { opacity: 1; }
+.site-nav .taal a:hover { color: var(--tl-tekst); }

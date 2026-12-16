@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree detection Amsterdam · The Green City · part 1 · TopoLogica</title>
+  <meta name="description" content="A green map of all of Amsterdam from open laser data (AHN5) and infrared aerial photos: six steps from raw heights to trees, low green and grass.">
+  <link rel="icon" href="../img/TopoLogica-favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#0E1210">
+  <link rel="alternate" hreflang="nl" href="https://topologica.nl/boomdetectie.html">
+  <link rel="alternate" hreflang="en" href="https://topologica.nl/en/boomdetectie.html">
+  <meta property="og:title" content="Tree detection Amsterdam · The Green City · part 1">
+  <meta property="og:description" content="Six steps from open laser data and infrared photos to a green map of all of Amsterdam.">
+  <meta property="og:image" content="https://topologica.nl/img/boomdetectie/08_klassen_v2.webp">
+  <link rel="stylesheet" href="../css/topologica.css?v=4">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link rel="stylesheet" href="../css/project.css?v=7">
+  <link rel="preload" href="../fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <header class="site-kop">
+    <a class="tl-logo" href="./"><img src="../img/TopoLogica-logo-donker.svg" alt="TopoLogica" width="138" height="44"></a>
+    <nav class="site-nav" aria-label="Main menu">
+      <a class="nav-project" href="boomdetectie.html" aria-current="page">The Green City</a>
+      <a href="./#diensten">Services</a>
+      <a href="./#over">About</a>
+      <a href="./#contact">Contact</a>
+      <a class="nav-knop" href="../TopoLogica_portfolio_Kilian_Linnekamp.pdf" hreflang="nl">Portfolio (PDF, Dutch)</a>
+      <div class="taal" role="group" aria-label="Language"><a href="../boomdetectie.html" hreflang="nl" lang="nl" title="Nederlands"><svg viewBox="0 0 9 6" aria-hidden="true" focusable="false"><rect width="9" height="2" fill="#AE1C28"/><rect y="2" width="9" height="2" fill="#FFFFFF"/><rect y="4" width="9" height="2" fill="#21468B"/></svg><span>NL</span></a><a href="boomdetectie.html" hreflang="en" lang="en" aria-current="true" title="English"><svg viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a></div>
+    </nav>
+  </header>
+
+  <main class="project">
+    <section class="intro">
+      <svg class="globe globe-intro" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
+      <p class="tl-label tl-label--accent">Project · The Green City · part 1</p>
+      <h1>Tree detection Amsterdam</h1>
+      <p class="lede">Open data produces a green map of the whole city: for every half metre, tree, low green, grass or non-green. Below are the steps from raw laser data to class map, shown on a part of the city around the Surinameplein, the Schinkelbuurt and the Vondelpark.</p>
+      <ul class="feiten">
+        <li><span class="tl-label">Area</span><span>all of Amsterdam · 313 tiles of 1 km²</span></li>
+        <li><span class="tl-label">Resolution</span><span>0.5 × 0.5 m</span></li>
+        <li><span class="tl-label">Data</span><span>AHN5 · CIR aerial photo 2023</span></li>
+        <li><span class="tl-label">Tools</span><span>Python · QGIS</span></li>
+      </ul>
+    </section>
+
+    <section class="recept" aria-labelledby="recept-kop">
+      <div class="recept-tekst">
+        <p class="tl-label tl-label--accent">The recipe</p>
+        <h2 id="recept-kop">Tall + green = tree</h2>
+        <p>A tree is tall and green. Height comes from laser data (AHN5, 0.5 m), green from an infrared aerial photo (summer 2023, 25 cm). For every cell the map asks two questions: is it green, and how tall is it?</p>
+      </div>
+      <ul class="klassen" aria-label="The four classes">
+        <li><i style="background:var(--tl-bomen)"></i><b>Tree</b><span>green · ≥ 2.5 m</span></li>
+        <li><i style="background:var(--tl-struiken)"></i><b>Low green</b><span>green · 0.5–2.5 m</span></li>
+        <li><i style="background:var(--tl-gras)"></i><b>Grass</b><span>green · &lt; 0.5 m</span></li>
+        <li><i style="background:var(--tl-kaart-ondergrond)"></i><b>Non-green</b><span>roofs, streets, water</span></li>
+      </ul>
+    </section>
+
+    <section class="stappen" aria-labelledby="stappen-kop" data-stappen>
+      <h2 id="stappen-kop" class="visueel-verborgen">The six steps</h2>
+      <div class="stap-tabs" role="tablist" aria-label="Choose a step">
+        <button role="tab" id="tab-1" aria-controls="stap-1" aria-selected="true"><span>1</span> Height</button>
+        <button role="tab" id="tab-2" aria-controls="stap-2" aria-selected="false" tabindex="-1"><span>2</span> Filling gaps</button>
+        <button role="tab" id="tab-3" aria-controls="stap-3" aria-selected="false" tabindex="-1"><span>3</span> Infrared</button>
+        <button role="tab" id="tab-4" aria-controls="stap-4" aria-selected="false" tabindex="-1"><span>4</span> NDVI</button>
+        <button role="tab" id="tab-5" aria-controls="stap-5" aria-selected="false" tabindex="-1"><span>5</span> First map</button>
+        <button role="tab" id="tab-6" aria-controls="stap-6" aria-selected="false" tabindex="-1"><span>6</span> Correcting</button>
+      </div>
+
+      <div class="stap-panelen">
+        <article class="stap" role="tabpanel" id="stap-1" aria-labelledby="tab-1">
+          <figure class="stap-beeld"><img src="../img/boomdetectie/03_ndsm_v1.webp" width="1600" height="1467" alt="Height above ground (nDSM v1) around the Surinameplein: buildings and water are empty"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Step 1 · nDSM v1</p>
+            <h3>Height above ground</h3>
+            <p>Laser data gives two heights: the surface the laser hits first (DSM) and the ground (DTM). The difference is the height of everything standing on it. Under buildings, on water and at cars the ground cannot be measured. There the map stays empty.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Zoom</span>Crowns above water and buildings disappear: the ground height is missing there, so their height cannot be calculated.</p>
+            <div class="legenda-balk"><span>0 m</span><i style="background:linear-gradient(90deg,#440154,#31688E,#35B779,#FDE725)"></i><span>high</span></div>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-2" aria-labelledby="tab-2" hidden>
+          <figure class="stap-beeld"><img src="../img/boomdetectie/04_ndsm_v2.webp" width="1600" height="1467" loading="lazy" alt="Height map with filled-in ground (nDSM v2): crowns above water are back"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Step 2 · nDSM v2</p>
+            <h3>Filling the gaps</h3>
+            <p>The missing ground is filled in from the surrounding ground level (interpolation, up to 50 m), and the height is recalculated. The crowns above water and along buildings are back. New question: a 12 m roof and a 12 m tree are equally tall. Which is the tree? One limit is clear: the tallest tree in Amsterdam is 37.5 metres (<a href="https://www.monumentaltrees.com/nl/hoogterecords/nld/noordholland/" rel="noopener">source</a>). Anything taller is certainly not a tree: those are roofs, towers or cranes.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Zoom</span>The crowns above the water are back. The filled-in ground is an estimate, though.</p>
+            <div class="legenda-balk"><span>0 m</span><i style="background:linear-gradient(90deg,#440154,#31688E,#35B779,#FDE725)"></i><span>high</span></div>
+            <p class="legenda-noot">Tallest tree in Amsterdam: 37.5 m, according to <a href="https://www.monumentaltrees.com/nl/hoogterecords/nld/noordholland/" rel="noopener">monumentaltrees.com</a>.</p>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-3" aria-labelledby="tab-3" hidden>
+          <figure class="stap-beeld"><img src="../img/boomdetectie/05_cir.webp" width="1600" height="1467" loading="lazy" alt="Infrared aerial photo (CIR) in which vegetation shows bright red"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Step 3 · CIR aerial photo</p>
+            <h3>Looking in infrared</h3>
+            <p>A CIR aerial photo has a near-infrared band instead of blue. Healthy leaves reflect a lot of infrared and therefore show bright red. At 25 cm per pixel (summer 2023) the photo is fine enough for individual crowns. A 10 m satellite image is not.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Zoom</span>Crowns show bright red, roofs and streets grey-blue. Infrared separates living green from the rest.</p>
+            <ul class="legenda-rij"><li><i style="background:#D0303C"></i>living leaves</li><li><i style="background:#8FA3B5"></i>roofs, streets</li><li><i style="background:#1A1F2A"></i>water, shadow</li></ul>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-4" aria-labelledby="tab-4" hidden>
+          <figure class="stap-beeld"><img src="../img/boomdetectie/06_ndvi.webp" width="1600" height="1467" loading="lazy" alt="NDVI map: grey is not green, green is vegetated"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Step 4 · NDVI</p>
+            <h3>Green in one number</h3>
+            <p><span class="tl-cijfer">NDVI = (infrared − red) / (infrared + red)</span>. The value runs from −1 to +1: the higher, the greener. The NDVI is calculated at 25 cm and averaged to 0.5 m, so it fits the height map. Above 0.0 a cell counts as green: that threshold followed from 360 points checked by hand on the aerial photo.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Zoom</span>At the threshold of 0.0 grey turns into green. This is where the map decides what is green.</p>
+            <div class="legenda-balk"><span>−0.4</span><i style="background:linear-gradient(90deg,#171D1A 0%,#2A332E 25%,#4A4F4C 39.9%,#2F7245 40%,#4FA85A 66%,#9BE04A 100%)"></i><span>0.6</span></div>
+            <p class="legenda-noot">The jump from grey to green is at 0.0.</p>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-5" aria-labelledby="tab-5" hidden>
+          <figure class="stap-beeld"><img src="../img/boomdetectie/07_klassen_v1.webp" width="1600" height="1467" loading="lazy" alt="First class map with a fringe of grass and shrub around the crowns"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Step 5 · class map v1</p>
+            <h3>The first map, and a fringe</h3>
+            <p>Height and green together give the first class map. But around every crown there is a fringe of grass and shrub that is not really there. The cause: the aerial photo was taken at an angle. The taller the tree, the further its crown shifts in the photo, up to several metres.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Zoom</span>The green crown lies next to the real crown from the height map, because the photo was taken at an angle.</p>
+            <ul class="legenda-rij"><li><i style="background:var(--tl-bomen)"></i>tree</li><li><i style="background:var(--tl-struiken)"></i>low green</li><li><i style="background:var(--tl-gras)"></i>grass</li></ul>
+          </div>
+        </article>
+
+        <article class="stap" role="tabpanel" id="stap-6" aria-labelledby="tab-6" hidden>
+          <figure class="stap-beeld"><img src="../img/boomdetectie/08_klassen_v2.webp" width="1600" height="1467" loading="lazy" alt="Corrected class map: the fringe around the crowns is gone"></figure>
+          <div class="stap-tekst">
+            <p class="tl-label tl-label--accent">Step 6 · class map v2</p>
+            <h3>Correcting</h3>
+            <ol class="drie">
+              <li><b>Correcting the shift.</b> It grows with height (±0.17 m per metre of tree). Per 500 m block the green map is shifted back.</li>
+              <li><b>Removing the shadow ring.</b> The strip behind the crown that the camera could not see.</li>
+              <li><b>Filling in again.</b> Those cells get the majority class within 3 m.</li>
+            </ol>
+            <p class="score"><span class="tl-cijfer">97%</span> correct for green versus non-green. Checked with a blind sample of 360 points, assessed by hand on the aerial photo.</p>
+            <p class="inzoom"><span class="tl-label tl-label--accent">Zoom</span>The same tree: the fringe of fake grass and fake shrub is gone. Those cells were filled in again from their surroundings.</p>
+            <ul class="legenda-rij"><li><i style="background:var(--tl-bomen)"></i>tree area</li><li><i style="background:var(--tl-struiken)"></i>low green</li><li><i style="background:var(--tl-gras)"></i>grass</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="stap-nav">
+        <button class="stap-vorige" type="button" aria-label="Previous step">←</button>
+        <span class="stap-teller tl-label" aria-live="polite">Step 1 of 6</span>
+        <button class="stap-volgende" type="button" aria-label="Next step">→</button>
+      </div>
+    </section>
+
+    <section class="vervolg" aria-labelledby="vervolg-kop">
+      <svg class="globe globe-vervolg" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="0.6"><circle cx="100" cy="100" r="80"/><ellipse cx="100" cy="100" rx="40" ry="80"/><ellipse cx="100" cy="100" rx="68" ry="80"/><line x1="100" y1="20" x2="100" y2="180"/><line x1="47.1" y1="40" x2="152.9" y2="40"/><line x1="20" y1="100" x2="180" y2="100"/><line x1="47.1" y1="160" x2="152.9" y2="160"/></g></svg>
+      <p class="tl-label tl-label--accent">To be continued</p>
+      <h2 id="vervolg-kop">What is next</h2>
+      <ol class="route">
+        <li class="nu"><span class="tl-label">Part 1 · now</span><b>Recognising tall and green</b><span>A class map of all of Amsterdam, built from open laser data and infrared aerial photos.</span></li>
+        <li><span class="tl-label">Part 2</span><b>Individual tree crowns</b><span>Separating and counting crowns, and comparing them with the municipal tree register.</span></li>
+        <li><span class="tl-label">Part 3</span><b>3-30-300 per neighbourhood</b><span>Can you see 3 trees from home, is 30% of your neighbourhood canopy, and is there a park within 300 m?</span></li>
+      </ol>
+      <div class="meedenken tl-kaart">
+        <p class="tl-label tl-label--accent">Got an idea?</p>
+        <p class="vraag">How would you sharpen the line between grass, shrub and tree?</p>
+        <a class="tl-knop" href="mailto:info@topologica.nl?subject=Tree%20detection%20Amsterdam">Send an email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-voet">
+    <p>Sources: AHN5 and aerial photo/CIR 2023 (Beeldmateriaal Nederland) via PDOK. Processing: TopoLogica.</p>
+    <p>TopoLogica · Chamber of Commerce (KvK) 42183520 · VAT ID NL003081678B84 · <a href="mailto:info@topologica.nl">info@topologica.nl</a> · <a href="../colofon.html" hreflang="nl">Colophon and privacy (Dutch)</a></p>
+  </footer>
+
+  <script src="../js/stappen.js?v=2"></script>
+  <script data-goatcounter="https://topologica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <a class="naar-boven" href="#" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><text x="12" y="7.2" text-anchor="middle">N</text><path d="M12 9 L16.5 20 L12 17.4 Z" class="nb-vol"/><path d="M12 9 L7.5 20 L12 17.4 Z" class="nb-rand"/></svg>
+    <span class="naar-boven-tekst">Back to top</span>
+  </a>
+  <script>
+    (function () {
+      var k = document.querySelector('.naar-boven'); if (!k) return;
+      var rust = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function check() { k.classList.toggle('zichtbaar', window.scrollY > 400); }
+      window.addEventListener('scroll', check, { passive: true }); check();
+      k.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: rust ? 'auto' : 'smooth' }); });
+    })();
+  </script>
+</body>
+</html>

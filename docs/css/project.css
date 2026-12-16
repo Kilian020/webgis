@@ -98,3 +98,24 @@ html, body { overflow-x: clip; }
 .gegevens dt { font-family: var(--tl-font-mono); font-size: 0.85rem; color: var(--tl-tekst-gedempt); padding-top: 2px; }
 .gegevens dd { margin: 0; color: var(--tl-tekst); }
 @media (max-width: 560px) { .gegevens { grid-template-columns: 1fr; gap: 2px; } .gegevens dd { margin-bottom: 10px; } }
+
+/* Naar boven: noordpijl, verschijnt na 400 px scrollen */
+.naar-boven {
+  position: fixed; right: 24px; bottom: 24px; z-index: 50;
+  display: flex; align-items: center; gap: 0; height: 48px; padding: 0 12px;
+  background: var(--tl-vlak); border: 1px solid var(--tl-rand); border-radius: 999px;
+  color: var(--tl-bomen); text-decoration: none;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .25s, transform .25s, visibility .25s, border-color .2s;
+}
+.naar-boven.zichtbaar { opacity: 1; visibility: visible; transform: none; }
+.naar-boven svg { width: 24px; height: 24px; flex: none; }
+.naar-boven text { font-family: var(--tl-font-mono); font-size: 7px; font-weight: 700; fill: currentColor; }
+.naar-boven .nb-vol { fill: currentColor; }
+.naar-boven .nb-rand { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
+.naar-boven-tekst { font-family: var(--tl-font-mono); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--tl-tekst-zacht); max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .25s; }
+.naar-boven:hover, .naar-boven:focus-visible { border-color: var(--tl-bomen); }
+.naar-boven:hover, .naar-boven:focus-visible { gap: 8px; }
+.naar-boven:hover .naar-boven-tekst, .naar-boven:focus-visible .naar-boven-tekst { max-width: 120px; }
+@media (max-width: 560px) { .naar-boven { right: 16px; bottom: 16px; } }
+@media (prefers-reduced-motion: reduce) { .naar-boven, .naar-boven-tekst { transition: none; } }
